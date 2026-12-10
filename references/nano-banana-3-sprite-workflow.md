@@ -1,20 +1,20 @@
-# 用 Google Flow Nano Banana 3 生成 2×2 透明去背图集（课堂换肤实战）
+# 用 Google Flow Nano Banana 3 生成 2×2 透明去背圖集（課堂換膚實戰）
 
-> 为什么前端规范里需要 4 张 `2048×2048` 的透明图集？因为这正是把 **AI 图像生成（Nano Banana 3）** 接进 **零框架交互网页** 的桥梁！学生只需要在 Google Flow 里以 **0 积分** 生成一套 2×2 透明 PNG 图集，再用本仓库脚本测量坐标，5 分钟就能做出属于自己品牌的互动展示页。
+> 為什麼前端規範裡需要 4 張 `2048×2048` 的透明圖集？因為這正是把 **AI 影象生成（Nano Banana 3）** 接進 **零框架互動網頁** 的橋樑！學生只需要在 Google Flow 裡以 **0 積分** 生成一套 2×2 透明 PNG 圖集，再用本倉庫指令碼測量座標，5 分鐘就能做出屬於自己品牌的互動展示頁。
 
 ---
 
-## 第一步：在 Google Flow 用 Nano Banana 3 生成 2×2 透明图集（0 积分）
+## 第一步：在 Google Flow 用 Nano Banana 3 生成 2×2 透明圖集（0 積分）
 
-### 界面参数设定
+### 介面引數設定
 - **模式（Mode）：** `Image`
 - **模型（Model）：** `🍌 Nano Banana 3`
-- **分辨率（Resolution）：** `2k`（输出约 `2048×2048`）
+- **解析度（Resolution）：** `2k`（輸出約 `2048×2048`）
 - **思考深度（Thinking）：** `High`
 - **比例（Aspect Ratio）：** `1:1 Profile`
-- **数量（Count）：** `x1`（确认提交按钮旁显示 **`0 credits`**）
+- **數量（Count）：** `x1`（確認提交按鈕旁顯示 **`0 credits`**）
 
-### 通用 2×2 透明图集 Prompt 模板（以自创口味为例）
+### 通用 2×2 透明圖集 Prompt 模板（以自創口味為例）
 
 ```text
 Generate a 2048x2048 transparent background RGBA PNG sprite sheet arranged in an invisible 2x2 grid (NO visible grid lines, NO borders, generous transparent space around every object):
@@ -25,19 +25,19 @@ Generate a 2048x2048 transparent background RGBA PNG sprite sheet arranged in an
 Isolated on pure transparent Alpha=0 background, zero text outside the bottle label, zero checkerboard pattern, zero drop shadows on the background.
 ```
 
-> **下载提醒：** 生成透明背景图片后，在 Google Flow 下载选 **`2K Original size`**，Flow 会自动导出原生 `.png` 文件。
+> **下載提醒：** 生成透明背景圖片後，在 Google Flow 下載選 **`2K Original size`**，Flow 會自動匯出原生 `.png` 檔案。
 
 ---
 
-## 第二步：用 Python 脚本检测真透明通道并提取 4 格坐标
+## 第二步：用 Python 指令碼檢測真透明通道並提取 4 格座標
 
-下载后的 PNG 放到工作目录，执行本仓库脚本一键提取四个象限的紧致边界 `[bx, by, bw, bh]`：
+下載後的 PNG 放到工作目錄，執行本倉庫指令碼一鍵提取四個象限的緊緻邊界 `[bx, by, bw, bh]`：
 
 ```bash
 python scripts/detect_sprite_boxes.py your_matcha_sheet.png
 ```
 
-脚本会自动把图片拆成左上、右上、左下、右下 4 块区域，找出 `alpha >= 16` 的像素范围，输出类似下方的 JSON 数组：
+指令碼會自動把圖片拆成左上、右上、左下、右下 4 塊區域，找出 `alpha >= 16` 的畫素範圍，輸出類似下方的 JSON 陣列：
 
 ```json
 [
@@ -54,14 +54,14 @@ python scripts/detect_sprite_boxes.py your_matcha_sheet.png
 ]
 ```
 
-*(如果模型导出为 `1024×1024` 而非 `2048×2048`，请用 Pillow 将其缩放到 `2048×2048` 或把 CSS 背景计算里的 `2048` 替换为实际边长。)*
+*(如果模型匯出為 `1024×1024` 而非 `2048×2048`，請用 Pillow 將其縮放到 `2048×2048` 或把 CSS 背景計算裡的 `2048` 替換為實際邊長。)*
 
 ---
 
-## 第三步：替换进 `build_blendy.py` 生成全新品牌网页
+## 第三步：替換進 `build_blendy.py` 生成全新品牌網頁
 
-打开 `scripts/build_blendy.py`，把你自己的口味配置放进 `FLAVOURS` 与 `SHEETS`（支持直接引用本地相对路径 `./assets/matcha.png` 或托管后的 HTTPS URL）：
+開啟 `scripts/build_blendy.py`，把你自己的口味配置放進 `FLAVOURS` 與 `SHEETS`（支援直接引用本地相對路徑 `./assets/matcha.png` 或託管後的 HTTPS URL）：
 1. 修改 `name`（例如 `'Matcha'`、`'Oolong'`、`'Mango'`、`'Taro'`）。
-2. 修改 `bg` 为对应的柔和莫兰迪／粉彩背景色（例如 `#CFE0B4`、`#E6D3B3`、`#F7DF9C`、`#DFC8E8`）。
-3. 将 `detect_sprite_boxes.py` 算出的 `js_items_array` 贴入 `items`。
-4. 运行 `python scripts/build_blendy.py` 重新输出单文件 `index.html`，双击即可在浏览器展示你的品牌全屏交互首页！
+2. 修改 `bg` 為對應的柔和莫蘭迪／粉彩背景色（例如 `#CFE0B4`、`#E6D3B3`、`#F7DF9C`、`#DFC8E8`）。
+3. 將 `detect_sprite_boxes.py` 算出的 `js_items_array` 貼入 `items`。
+4. 執行 `python scripts/build_blendy.py` 重新輸出單檔案 `index.html`，雙擊即可在瀏覽器展示你的品牌全屏互動首頁！
