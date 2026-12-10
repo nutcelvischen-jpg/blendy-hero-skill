@@ -7,7 +7,7 @@
 ## 1. 靜態資源與 CSS 背景裁切公式
 
 - **原圖規範：** 每個口味 1 張 `2048 × 2048` 帶透明通道（RGBA）的 PNG「2×2 切圖圖集」，透過 `images.higgs.ai` 代理載入為 WebP：
-  `https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=<URL编码后的原图地址>`
+  `https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=<URL編碼後的原圖網址>`
 - **不可切片：** 所有瓶身（Item 0，左上象限）與 3 種水果切片（Item 1–3）嚴禁切分成獨立檔案，全部採用 CSS 背景裁切：
   - 設元素在設計稿中的目標寬度為 `W`（單位 `u`），該元素在 `2048×2048` 圖集中的框為 `[bx, by, bw, bh]`。
   - 縮放比：`s = W / bw`
